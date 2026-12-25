@@ -1,0 +1,66 @@
+---
+name: vzhled
+description: Najde vizuální směr webu, aplikace či hry a zapíše ho do DESIGN.md, vytáhne styl z předlohy nebo zkontroluje hotový vzhled. Použij u nového či nesourodého vzhledu, u reference a na pokyn "zkontroluj vzhled".
+---
+
+# Vzhled
+
+Vyber část: A nový směr, B styl z předlohy, C kontrola hotového vzhledu. Když je dostupný skill `frontend-design`, použij ho při samotném kódování. Tento skill určuje směr a kontroluje výsledek.
+
+Pokud v projektu je `DESIGN.md`, přečti ho jako první a drž se ho. Odchylku navrhni, neprováděj ji potichu.
+
+## A. Nový směr
+
+1. Zjisti z projektu a zadání, co to je, pro koho a jaká je hlavní akce. Co chybí, zeptej se, nejvýš na 3 věci: jaký pocit to má vyvolat, jak odvážné to má být (klidné, vyvážené, odvážné) a co se uživateli líbí nebo nelíbí.
+2. Navrhni 3 směry z opravdu různých rodin. Tři barevné verze téhož jsou jeden směr. U každého uveď:
+   - **Věta:** dvě vlastnosti a podstatné jméno, například "syrový, hravý automat"
+   - **Písmo, barvy, rozvržení, pohyb:** konkrétně, s hodnotami
+   - **Zapamatovatelná věc:** jeden prvek, který jinde není
+   - **Kdy nefunguje:** poctivá slabina
+3. Jeden doporuč a řekni proč. Když je z čeho vybírat okem, udělej z každého směru rychlou ukázku stejné obrazovky, ne jen popis.
+4. Po výběru zapiš `DESIGN.md` a podle něj stav.
+
+Zkouška originality: kdyby šel směr bez úprav použít na libovolný jiný projekt, je příliš obecný. Vycházej z tématu, ne z módy.
+
+### DESIGN.md
+
+Nejvýš 80 řádků, jen to, co se opravdu používá:
+
+- **Směr:** věta, pro koho, co má člověk cítit
+- **Barvy:** 4-6 pojmenovaných hodnot a k čemu slouží, včetně stavů hover, focus, disabled a chyby. Tmavý režim, pokud je
+- **Písmo:** rodiny, velikosti, řezy a role. Ověř licenci a že písmo má českou diakritiku, pokud je web česky
+- **Prostor a tvar:** krok mezer, šířky, zaoblení, stíny nebo linky
+- **Pohyb:** co se hýbe, proč a jak rychle
+- **Ano a ne:** 3-5 pravidel, která drží výsledek pohromadě
+
+Hodnoty dej v kódu na jedno místo, například do CSS proměnných nebo nastavení Tailwindu. V komponentách používej jen je.
+
+## B. Styl z předlohy
+
+1. Prohlédni obrázek, nebo web otevři v prohlížeči. U webu čti i skutečné CSS hodnoty, ze screenshotu jsou barvy a rozměry jen odhad. Odhady označ.
+2. Popiš, co dělá dojem: kontrast, rytmus mezer, práce s písmem, hustota, pohyb.
+3. Odděl **princip** (převezmeme) od **podpisu** cizí značky (nepřevezmeme): logo, ilustrace, texty, přesná kombinace barev a písma.
+4. Navrhni, jak principy převést na téma tohoto projektu, a po souhlasu zapiš `DESIGN.md`.
+
+Z vlastního projektu bez `DESIGN.md` vytáhni stejně to, co se už používá. Vypiš nesourodosti, například 14 odstínů šedé nebo 5 různých zaoblení, a navrhni, co sjednotit.
+
+## C. Kontrola hotového vzhledu
+
+Dívej se na skutečnou stránku, ne na kód. Otevři ji v prohlížeči a udělej screenshoty na šířku 375, 768 a 1440 px. Když prohlížeč nejde použít, řekni to a požádej o screenshoty.
+
+1. **Tři sekundy:** je hned jasné, co to je, kde začít číst a co je hlavní akce?
+2. **Bez barev:** drží hierarchie jen velikostí, řezem a umístěním?
+3. **Řád:** zarovnání, stejné mezery, jednotná zaoblení, ikony stejné tloušťky, nic neuteklé o pár pixelů.
+4. **Písmo:** délka řádku do 80 znaků, čitelná velikost, žádné osamocené slovo v nadpisu, správná diakritika.
+5. **Skutečný obsah:** dlouhý název, prázdný stav, načítání, chyba, hodně položek.
+6. **Ovládání:** vše jde klávesnicí, focus je vidět, cíle pro prst aspoň 44 px, kontrast textu aspoň 4,5:1 a velkého textu a prvků 3:1. Kontrast spočítej, neodhaduj.
+7. **Pohyb:** má důvod, nebrzdí a respektuje `prefers-reduced-motion`.
+8. **Originalita:** nevypadá to jako šablona? Sedí to na `DESIGN.md`?
+
+Výstup:
+
+- **Co funguje:** 2-3 konkrétní věci, které se nemají pokazit
+- **Nálezy:** od nejhoršího, každý s místem, důvodem a opravou. Rozliš **rozbité**, **slabé** a **drobnost**. Stejná chyba na deseti místech je jeden nález
+- **Jedna změna s největším efektem**
+
+Co je věc vkusu, označ jako názor. Po opravách udělej nové screenshoty ze stejných šířek a porovnej je.

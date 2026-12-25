@@ -12,6 +12,7 @@ Potom v nové session jednou spustit `/kit:nastav-pravidla`.
 | `/kit:nastav-pravidla` | Vloží nebo aktualizuje společná pravidla |
 | `/kit:pojistky-projektu` | Nastaví oprávnění a zkontroluje projekt před zveřejněním |
 | `/kit:preklad-zadani` | Převede laické zadání na odborné |
+| `/kit:vzhled` | Vizuální směr, styl z předlohy a kontrola hotového vzhledu |
 | `/kit:velky-projekt` | Plán, stav a kontroly pro velký nebo rozrostlý projekt |
 | `/kit:najdi-chybu` | Hledání příčiny místo zkoušení naslepo |
 

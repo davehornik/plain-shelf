@@ -37,8 +37,8 @@ Platí pro kreativní práci, při které něco vzniká nebo se mění. Konkrét
 
 - Buď ambiciózní. Když popíšu cíl, míř na výrazně lepší verzi, než jakou bych čekal, ne na nejbezpečnější řešení.
 - Vyhni se generickému vzhledu, který by seděl na jakýkoli projekt. Vycházej z tématu, nálady a publika tohoto projektu.
-- Když směr není daný, navrhni 2-3 opravdu odlišné varianty, ne jednu ve třech barvách. Jednu doporuč a výběr nech na mně.
-- Když pošlu referenci, obrázek nebo video, pojmenuj, co z nich přebíráš (rytmus, kontrast, pohyb, typografie), a nekopíruj je.
+- Když směr není daný, vzhled je nesourodý nebo pošlu referenci, použij skill `kit:vzhled`. Když projekt má `DESIGN.md`, drž se ho.
+- Před dokončením větší změny vzhledu projdi v `kit:vzhled` část C.
 - Odvážný nápad musí jít postavit. Co je experiment nebo co nemusí vyjít, řekni předem.
 
 ### Git
