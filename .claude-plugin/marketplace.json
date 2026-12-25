@@ -1,0 +1,8 @@
+{
+  "name": "plain-shelf",
+  "description": "Sdílená polička",
+  "owner": { "name": "maintainer" },
+  "plugins": [
+    { "name": "kit", "source": "./plugins/kit", "description": "Pravidla, pojistky a překlad zadání" }
+  ]
+}
