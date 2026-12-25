@@ -1,6 +1,6 @@
 ---
 name: udrzba-projektu
-description: Jednou nastaví projekt s kódem (příkazy v CLAUDE.md, užitečné kontroly a nástroje) průběžně do CLAUDE.md doplňuje, co se zjistilo, a navrhuje úklid kódu. Použij, když na to upozorní kit, po větší práci a na pokyn "uprav CLAUDE.md", "nastav projekt" nebo "ukliď kód".
+description: Jednou nastaví projekt s kódem (příkazy v CLAUDE.md, užitečné kontroly a nástroje), průběžně do CLAUDE.md doplňuje, co se zjistilo, a navrhuje úklid kódu. Použij, když na to upozorní kit, po větší práci a na pokyn "uprav CLAUDE.md", "nastav projekt" nebo "ukliď kód".
 ---
 
 # Údržba projektu
