@@ -74,9 +74,10 @@ Nabídni ji jednou otázkou, nespouštěj ji sám: "Chceš teď projít kód na 
 1. Vezmi změny od commitu na řádku `Bezpečnost:` v `CLAUDE.md`. Když chybí, celý projekt kromě cizích knihoven.
 2. Projdi body 2-5 z části B a k tomu: skládání SQL a příkazů z textu, výpis neošetřeného vstupu do stránky, cesty k souborům od uživatele, přesměrování a stahování z adres od uživatele, ochranu formulářů, cookies a odhlášení, výpis chyb s podrobnostmi a známé chyby v balíčcích (`npm audit`, `composer audit`).
 3. U většího rozsahu to nech projít jedním novým subagentem, který jen čte a nezná předchozí konverzaci.
-4. Každý nález ověř cestou od vstupu k následku. Rozliš **potvrzené** a **podezření**. Když nic nenajdeš, řekni, co jsi prošel a co ne. Netvrď, že je projekt bezpečný.
-5. Opravuj až po souhlasu, od nejhoršího. Uniklý klíč se nejdřív zneplatní.
-6. Zapiš do `CLAUDE.md` řádek `Bezpečnost: RRRR-MM-DD <commit>`. Podrobnosti neopravených děr nedávej do veřejného repozitáře.
+4. Každý nález se pokus vyvrátit. Předej ho novému subagentovi, který jen čte, bez odůvodnění, proč ho považuješ za chybu, a s úkolem najít důvod, proč zneužít nejde: ošetření jinde, nedosažitelný kód, kontrola na serveru. Související nálezy předej jednomu najednou, celkem nejvýš tři subagenti. U jediného nebo zjevného nálezu to udělej sám.
+5. Do výsledku dej **potvrzené** (doložená cesta od vstupu k následku) a zvlášť **podezření** (nejde potvrdit ani vyvrátit). Vyvrácené jen spočítej, u závažných uveď jednou větou proč. Když nic nenajdeš, řekni, co jsi prošel a co ne. Netvrď, že je projekt bezpečný.
+6. Opravuj až po souhlasu, od nejhoršího. Uniklý klíč se nejdřív zneplatní.
+7. Zapiš do `CLAUDE.md` řádek `Bezpečnost: RRRR-MM-DD <commit>`. Podrobnosti neopravených děr nedávej do veřejného repozitáře.
 
 ## Meze
 
