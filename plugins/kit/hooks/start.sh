@@ -1,5 +1,5 @@
 #!/bin/sh
-# Na začátku session upozorní na chybějící pojistky a na velký projekt.
+# Na začátku session upozorní na chybějící pojistky, velký projekt a údržbu.
 # Nic nemění, jen vypíše text, který Claude dostane do kontextu.
 # Používá jen vestavěné příkazy shellu, aby běžel i s prázdnou PATH.
 
@@ -21,12 +21,46 @@ has() {
 settings="$dir/.claude/settings.json"
 rules="$dir/CLAUDE.md"
 
+missing=
 if ! has "$settings" 'Read(.env)' && ! has "$rules" 'Pojistky: odm'; then
+  missing=1
   echo 'kit: Tento projekt nemá pojistky v .claude/settings.json. Než v něm začneš cokoli tvořit nebo měnit, použij skill kit:pojistky-projektu. U pouhého dotazu to jen krátce zmiň.'
 fi
 
 if has "$rules" 'Velikost: velk' && [ -f "$dir/docs/STAV.md" ]; then
   echo 'kit: Velký projekt. Než začneš pracovat, přečti docs/STAV.md a postupuj podle skillu kit:velky-projekt, část C.'
+fi
+
+# Údržba se týká jen projektů s kódem a nehlásí se zároveň s pojistkami.
+is_code() {
+  for f in package.json composer.json pyproject.toml requirements.txt Cargo.toml go.mod \
+           pom.xml build.gradle index.html index.php project.godot CMakeLists.txt; do
+    [ -f "$dir/$f" ] && return 0
+  done
+  for f in "$dir"/*.sln "$dir"/*.csproj "$dir"/*.uproject "$dir"/*.py; do
+    [ -f "$f" ] && return 0
+  done
+  return 1
+}
+
+[ -n "$missing" ] && exit 0
+is_code || exit 0
+has "$rules" 'Kontrola projektu: vypnuto' && exit 0
+
+if ! has "$rules" 'Kontrola projektu:'; then
+  echo 'kit: Projekt s kódem ještě neprošel prvním nastavením. Nejdřív dokonči, co uživatel chce, potom jednou nabídni skill kit:udrzba-projektu, část A.'
+  exit 0
+fi
+
+# Kolik commitů přibylo od poslední změny CLAUDE.md.
+if command -v git >/dev/null 2>&1; then
+  last=$(git -C "$dir" log -1 --format=%H -- CLAUDE.md 2>/dev/null)
+  if [ -n "$last" ]; then
+    count=$(git -C "$dir" rev-list --count "$last..HEAD" 2>/dev/null)
+    if [ "${count:-0}" -ge 20 ]; then
+      echo "kit: Od poslední změny CLAUDE.md přibylo $count commitů. Nejdřív dokonči, co uživatel chce, potom jednou nabídni skill kit:udrzba-projektu, část B."
+    fi
+  fi
 fi
 
 exit 0

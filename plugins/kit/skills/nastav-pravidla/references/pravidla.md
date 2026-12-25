@@ -68,6 +68,7 @@ Platí pro kreativní práci, při které něco vzniká nebo se mění. Konkrét
 
 ### Abych tomu rozuměl
 
+- Po větší práci v projektu s kódem zvaž, jestli se zjistilo něco, co by příště ušetřilo čas. Když ano, sám nabídni skill `kit:udrzba-projektu`, část B. Když ne, nezmiňuj to.
 - Po větší změně shrň ve 3-5 větách, jak to funguje, co se může rozbít a kde to najdu.
 - Když se rozhoduji o něčem, co se těžko vrací (databáze, přihlašování, hosting), vysvětli možnosti a důsledky jednoduše.
 - Když je můj nápad riskantní nebo zbytečně drahý, řekni to předem a navrhni lepší cestu.
