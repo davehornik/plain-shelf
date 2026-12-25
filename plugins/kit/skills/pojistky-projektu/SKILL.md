@@ -52,6 +52,14 @@ Zkontroluj a oznam výsledek každého bodu:
 2. `.env` je v `.gitignore` a není v žádném commitu. Ověř to jen přes názvy souborů, například `git log --all --name-only --format= -- .env ".env.*"`. Soubor `.env.example` je v pořádku.
 3. V kódu ani ve frontendu nejsou klíče a hesla. Při nálezu uveď jen soubor a řádek, ne hodnotu.
 4. Klíče, které se už objevily v konverzaci nebo jsou v historii, vypiš podle názvu k novému vygenerování. Smazání z kódu nestačí, protože zůstávají v historii.
+5. Projdi projekt jako útočník. Každý nález dolož souborem a řádkem a seřaď je podle závažnosti:
+   - Oprávnění se kontrolují na serveru, ne jen skrytím v rozhraní. Uživatel se nedostane k datům jiného uživatele.
+   - Vstupy se ověřují na serveru. Databáze ani úložiště nejsou veřejně přístupné, u Supabase a Firebase zkontroluj pravidla každé tabulky.
+   - Všechny balíčky existují, jsou udržované a je to opravdu ten zamýšlený, ne podobný název.
+   - Placené služby a formuláře mají limit požadavků.
+6. Pokud má projekt databázi nebo nahrané soubory: existuje záloha mimo ně a obnova se aspoň jednou vyzkoušela. Zkušební a ostrá verze mají oddělená data i klíče.
+
+Nálezy nejdřív ukaž, opravuj až po souhlasu.
 
 Dokud některý bod nesedí, nezveřejňuj. Napiš, co chybí a jak to opravit.
 

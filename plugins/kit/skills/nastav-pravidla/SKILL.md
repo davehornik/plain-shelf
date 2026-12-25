@@ -15,3 +15,10 @@ Text pravidel je v [references/pravidla.md](references/pravidla.md). Vkládej ho
 3. Před zápisem ukaž, co se změní, a počkej na souhlas. Z existujícího souboru udělej kopii `CLAUDE.md.bak`.
 4. Text mimo značky nikdy neměň bez souhlasu.
 5. Po zápisu řekni, kam se zapsalo, kolik má soubor řádků a že pravidla platí od nové session. Nad 200 řádků doporuč zkrácení.
+
+## Kontrola účtu
+
+Po zápisu jednou zkontroluj ochranu před nečekaným účtem:
+
+1. Zjisti, jestli je nastavená proměnná `ANTHROPIC_API_KEY`. Zjišťuj jen ano nebo ne, hodnotu nikdy nevypisuj. Když je nastavená, vysvětli, že Claude Code může účtovat přes API místo předplatného, a nabídni návod na odstranění.
+2. Připomeň, že na claude.ai v Settings > Usage jde vypnout usage credits nebo nastavit měsíční limit.
