@@ -12,7 +12,7 @@ Potom v nové session jednou spustit `/kit:nastav-pravidla`.
 | `/kit:nastav-pravidla` | Vloží nebo aktualizuje společná pravidla |
 | `/kit:pojistky-projektu` | Nastaví oprávnění a zkontroluje projekt před zveřejněním |
 | `/kit:preklad-zadani` | Převede laické zadání na odborné |
-| `/kit:vzhled` | Vizuální směr, styl z předlohy a kontrola hotového vzhledu |
+| `/kit:vzhled` | Vizuální směr, tvorba rozhraní, styl z předlohy a kontrola v prohlížeči |
 | `/kit:udrzba-projektu` | První nastavení projektu, doplňování `CLAUDE.md` a návrhy na úklid kódu |
 | `/kit:velky-projekt` | Plán, stav a kontroly pro velký nebo rozrostlý projekt |
 | `/kit:najdi-chybu` | Hledání příčiny místo zkoušení naslepo |
@@ -22,3 +22,7 @@ Na začátku session malý skript zkontroluje, jestli projekt má pojistky a jes
 Celý kit vypne pro složku i vše pod ní řádek `Kit: vypnuto` v jejím `CLAUDE.md` nebo `CLAUDE.local.md`.
 
 Aktualizace: `/plugin marketplace update plain-shelf`. Po změně pravidel znovu spustit `/kit:nastav-pravidla`.
+
+Kontrola v prohlížeči je volitelná a potřebuje Node.js. Do projektu se přidá až po souhlasu.
+
+Licence: Apache-2.0

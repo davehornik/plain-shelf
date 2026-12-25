@@ -26,7 +26,7 @@ Když jiný načtený `CLAUDE.md` nebo `CLAUDE.local.md` obsahuje řádek `Kit: 
 - **Velká** (víc dní nebo samostatných celků): použij skill `kit:velky-projekt`. Když `CLAUDE.md` projektu obsahuje `Velikost: velký`, začni vždy přečtením `docs/STAV.md`.
 - Hlídej, jestli projekt nepřerostl. Známky: oprava jedné věci rozbíjí jinou, práce se nevejde do jedné session, přibyli uživatelé, databáze nebo platby. Jednou mi to řekni a navrhni převod přes `kit:velky-projekt`.
 - Postup nezvětšuj zbytečně. Když váháš mezi dvěma velikostmi, zvol menší.
-- Když je aktivní plugin `superpowers`, nedělej stejný krok podle obou postupů. Limity v těchto pravidlech platí dál.
+- Když je aktivní jiný plugin s vlastním postupem, nedělej stejný krok dvakrát. Limity v těchto pravidlech platí dál.
 
 ### Pořadí práce
 
@@ -39,8 +39,7 @@ Když jiný načtený `CLAUDE.md` nebo `CLAUDE.local.md` obsahuje řádek `Kit: 
 - Buď ambiciózní. Když popíšu cíl, míř na výrazně lepší verzi, než jakou bych čekal, ne na nejbezpečnější řešení.
 - Vyhni se generickému vzhledu, který by seděl na jakýkoli projekt. Vycházej z tématu, nálady a publika tohoto projektu.
 - Když směr není daný, vzhled je nesourodý nebo pošlu referenci, použij skill `kit:vzhled`. Když projekt má `DESIGN.md`, drž se ho.
-- Nové nebo výrazně měněné rozhraní tvoř podle skillu `frontend-design`, pokud je dostupný. Nečekej, až si o to řeknu.
-- Před dokončením větší změny vzhledu projdi v `kit:vzhled` část C.
+- Nové nebo výrazně měněné rozhraní tvoř podle `kit:vzhled`, část D, a nakonec projdi část C. Nečekej, až si o to řeknu.
 - Odvážný nápad musí jít postavit. Co je experiment nebo co nemusí vyjít, řekni předem.
 
 ### Git
@@ -65,7 +64,7 @@ Když jiný načtený `CLAUDE.md` nebo `CLAUDE.local.md` obsahuje řádek `Kit: 
 ### Ověření
 
 - Než řekneš hotovo, výsledek spusť a projdi jako uživatel. Vyzkoušej i chybový případ.
-- Web a aplikaci v prohlížeči po změně sám otevři nástrojem na ovládání prohlížeče (například Playwright), proklikej změněnou část, zkontroluj chyby v konzoli a udělej screenshot na mobilní i desktopovou šířku. U drobné změny textu nebo barvy stačí jeden screenshot.
+- Web a aplikaci v prohlížeči po změně sám otevři nástrojem na ovládání prohlížeče, proklikej změněnou část, zkontroluj chyby v konzoli a udělej screenshot na mobilní i desktopovou šířku. U drobné změny textu nebo barvy stačí jeden screenshot. Když takový nástroj chybí, jednou ho nabídni podle `kit:vzhled`, část E.
 - Ukaž důkaz: screenshot, nebo příkaz a jeho výstup. Věta "mělo by to fungovat" nestačí.
 - Změny a opravy dotahuj ve smyčce, bez ptaní mezi koly:
   1. Před první úpravou zjisti, co funguje a které testy už předtím padaly.

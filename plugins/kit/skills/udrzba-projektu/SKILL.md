@@ -26,7 +26,7 @@ Jen pro projekt, kde už je kód. U prázdného počkej, až vznikne první funk
    | :- | :- |
    | Formátovač nebo linter | Hook, který ho spustí po úpravě souboru |
    | Typy nebo rychlé testy | Hook, který je zkontroluje před koncem práce |
-   | Web nebo aplikace s rozhraním | Ovládání prohlížeče, pokud ještě není nainstalované |
+   | Web nebo aplikace s rozhraním | Ovládání prohlížeče podle `kit:vzhled`, část E, pokud ještě není k dispozici |
    | Generované soubory | Zákaz jejich ručních úprav |
    | Postup, který se opakuje | Vlastní skill v projektu |
    | Často používaná externí služba | Její příkazová řádka, teprve když nestačí, MCP server |
