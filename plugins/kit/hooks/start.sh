@@ -83,7 +83,23 @@ if command -v git >/dev/null 2>&1; then
     count=$(git -C "$dir" rev-list --count "$last..HEAD" 2>/dev/null)
     if [ "${count:-0}" -ge 20 ]; then
       echo "kit: Od poslední změny CLAUDE.md přibylo $count commitů. Nejdřív dokonči, co uživatel chce, potom jednou nabídni skill kit:udrzba-projektu, část B."
+      exit 0
     fi
+  fi
+
+  # Úklid kódu: kolik commitů přibylo od commitu na řádku "Revize:".
+  line_starts "$rules" 'Revize: vypnuto' && exit 0
+  range=HEAD
+  while IFS= read -r line || [ -n "$line" ]; do
+    case "$line" in
+      'Revize: '*|'- Revize: '*)
+        rev="${line%"${line##*[0-9a-f]}"}"; rev="${rev##* }"
+        case "$rev" in *[!0-9a-f]*|'') ;; ???????*) range="$rev..HEAD" ;; esac ;;
+    esac
+  done < "$rules"
+  count=$(git -C "$dir" rev-list --count "$range" -- 2>/dev/null)
+  if [ "${count:-0}" -ge 40 ]; then
+    echo "kit: Od poslední revize kódu přibylo $count commitů. Nejdřív dokonči, co uživatel chce, potom jednou nabídni skill kit:udrzba-projektu, část D. Jen navrhuj, nic neměň bez souhlasu."
   fi
 fi
 

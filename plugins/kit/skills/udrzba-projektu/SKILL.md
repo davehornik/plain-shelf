@@ -1,11 +1,11 @@
 ---
 name: udrzba-projektu
-description: Jednou nastaví projekt s kódem (příkazy v CLAUDE.md, užitečné kontroly a nástroje) a průběžně do CLAUDE.md doplňuje, co se zjistilo. Použij, když na to upozorní kit, po větší práci a na pokyn "uprav CLAUDE.md" nebo "nastav projekt".
+description: Jednou nastaví projekt s kódem (příkazy v CLAUDE.md, užitečné kontroly a nástroje) průběžně do CLAUDE.md doplňuje, co se zjistilo, a navrhuje úklid kódu. Použij, když na to upozorní kit, po větší práci a na pokyn "uprav CLAUDE.md", "nastav projekt" nebo "ukliď kód".
 ---
 
 # Údržba projektu
 
-Část A jednou na začátku, B průběžně, C na vyžádání. Nejdřív dokonči, co uživatel chtěl. Údržbu nabídni až potom, krátce a najednou, a zapisuj po souhlasu.
+Část A jednou na začátku, B a D průběžně, C na vyžádání. Nejdřív dokonči, co uživatel chtěl. Údržbu nabídni až potom, krátce a najednou, a zapisuj po souhlasu.
 
 Pracuj jen se soubory projektu. Globální `~/.claude/CLAUDE.md` neměň. Klíče, hesla ani osobní údaje do těchto souborů nepatří.
 
@@ -46,3 +46,19 @@ Osobní věci, které nemají jít do repozitáře, patří do `CLAUDE.local.md`
 ## C. Kontrola CLAUDE.md
 
 Ověř skutečný stav, ne dojem: příkazy fungují, uvedené soubory existují, pravidla si neodporují mezi sebou ani s globálními, nic se neopakuje a soubor má do 200 řádků. Ukaž seznam změn jako smazat, opravit, doplnit a po souhlasu je proveď. Blok mezi `<!-- kit:start -->` a `<!-- kit:end -->` neměň, spravuje ho `/kit:nastav-pravidla`.
+
+## D. Úklid kódu
+
+Cíl: kód, který se dobře čte a mění, se stejným chováním. Nejdřív jen navrhuj.
+
+1. Vezmi změny od commitu na řádku `Revize:` v `CLAUDE.md` (`git diff --stat <commit>..HEAD`). Když řádek chybí, vezmi nejčastěji měněné soubory. Cizí knihovny, generované soubory a kód, kterého se práce nedotkla, vynech.
+2. Hledej:
+   - stejnou věc napsanou na více místech
+   - mrtvý kód, zapomenuté výpisy a dočasná řešení, která zůstala
+   - příliš dlouhé funkce, hluboké zanoření a zavádějící názvy
+   - různé způsoby řešení téhož, i ve stylech: barvy a mezery mimo společné hodnoty
+   - balíčky, které se nepoužívají nebo nahrazují pár řádků
+3. Drž se stylu projektu a jeho jazyka. Čitelnost má přednost před krátkostí. Nerozbíjej užitečné rozdělení jen kvůli menšímu počtu řádků.
+4. Navrhni nejvýš 5 úprav podle přínosu: co, kde, proč a jaké je riziko. Když je kód v pořádku, řekni to a nic nevymýšlej.
+5. Po souhlasu dělej úpravy po jedné: ověř chování před ní a po ní a každou ulož zvlášť. Kde chybí test, nejdřív ho přidej, nebo úpravu vynech. Nové funkce a opravy chyb do úklidu nemíchej, nalezené chyby jen nahlas.
+6. Zapiš do `CLAUDE.md` řádek `Revize: RRRR-MM-DD <commit>` s posledním commitem. Zapiš ho i po odmítnutí. Když o připomínky nestojí, zapiš `Revize: vypnuto`.

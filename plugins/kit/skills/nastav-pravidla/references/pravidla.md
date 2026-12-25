@@ -39,6 +39,7 @@ Když jiný načtený `CLAUDE.md` nebo `CLAUDE.local.md` obsahuje řádek `Kit: 
 - Buď ambiciózní. Když popíšu cíl, míř na výrazně lepší verzi, než jakou bych čekal, ne na nejbezpečnější řešení.
 - Vyhni se generickému vzhledu, který by seděl na jakýkoli projekt. Vycházej z tématu, nálady a publika tohoto projektu.
 - Když směr není daný, vzhled je nesourodý nebo pošlu referenci, použij skill `kit:vzhled`. Když projekt má `DESIGN.md`, drž se ho.
+- Nové nebo výrazně měněné rozhraní tvoř podle skillu `frontend-design`, pokud je dostupný. Nečekej, až si o to řeknu.
 - Před dokončením větší změny vzhledu projdi v `kit:vzhled` část C.
 - Odvážný nápad musí jít postavit. Co je experiment nebo co nemusí vyjít, řekni předem.
 
@@ -64,7 +65,8 @@ Když jiný načtený `CLAUDE.md` nebo `CLAUDE.local.md` obsahuje řádek `Kit: 
 ### Ověření
 
 - Než řekneš hotovo, výsledek spusť a projdi jako uživatel. Vyzkoušej i chybový případ.
-- Ukaž důkaz: screenshot, nebo příkaz a jeho výstup. U webu a aplikace zkontroluj mobil i desktop. Věta "mělo by to fungovat" nestačí.
+- Web a aplikaci v prohlížeči po změně sám otevři nástrojem na ovládání prohlížeče (například Playwright), proklikej změněnou část, zkontroluj chyby v konzoli a udělej screenshot na mobilní i desktopovou šířku. U drobné změny textu nebo barvy stačí jeden screenshot.
+- Ukaž důkaz: screenshot, nebo příkaz a jeho výstup. Věta "mělo by to fungovat" nestačí.
 - Změny a opravy dotahuj ve smyčce, bez ptaní mezi koly:
   1. Před první úpravou zjisti, co funguje a které testy už předtím padaly.
   2. Uprav a ověř samotnou věc.

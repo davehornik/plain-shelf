@@ -13,11 +13,11 @@ Potom v nové session jednou spustit `/kit:nastav-pravidla`.
 | `/kit:pojistky-projektu` | Nastaví oprávnění a zkontroluje projekt před zveřejněním |
 | `/kit:preklad-zadani` | Převede laické zadání na odborné |
 | `/kit:vzhled` | Vizuální směr, styl z předlohy a kontrola hotového vzhledu |
-| `/kit:udrzba-projektu` | První nastavení projektu a průběžné doplňování `CLAUDE.md` |
+| `/kit:udrzba-projektu` | První nastavení projektu, doplňování `CLAUDE.md` a návrhy na úklid kódu |
 | `/kit:velky-projekt` | Plán, stav a kontroly pro velký nebo rozrostlý projekt |
 | `/kit:najdi-chybu` | Hledání příčiny místo zkoušení naslepo |
 
-Na začátku session malý skript zkontroluje, jestli projekt má pojistky a jestli u projektu s kódem není na řadě údržba. Jen upozorní, nic nemění. Pro projekt, kde pojistky nechcete, stačí do jeho `CLAUDE.md` napsat `Pojistky: odmítnuto`. Upozornění na údržbu vypne řádek `Kontrola projektu: vypnuto`.
+Na začátku session malý skript zkontroluje, jestli projekt má pojistky a jestli u projektu s kódem není na řadě údržba. Jen upozorní, nic nemění. Pro projekt, kde pojistky nechcete, stačí do jeho `CLAUDE.md` napsat `Pojistky: odmítnuto`. Upozornění na údržbu vypne řádek `Kontrola projektu: vypnuto`, připomínky úklidu kódu řádek `Revize: vypnuto`.
 
 Celý kit vypne pro složku i vše pod ní řádek `Kit: vypnuto` v jejím `CLAUDE.md` nebo `CLAUDE.local.md`.
 
