@@ -18,16 +18,40 @@ has() {
   return 1
 }
 
+# Vrátí 0, když některý řádek souboru $1 začíná textem $2, případně za odrážkou.
+# Zmínka uprostřed věty se nepočítá.
+line_starts() {
+  [ -f "$1" ] || return 1
+  while IFS= read -r line || [ -n "$line" ]; do
+    case "$line" in "$2"*|"- $2"*|"* $2"*) return 0 ;; esac
+  done < "$1"
+  return 1
+}
+
+# Vypínač: řádek "Kit: vypnuto" v CLAUDE.md nebo CLAUDE.local.md této nebo nadřazené složky.
+d="$dir"
+while [ -n "$d" ]; do
+  for f in CLAUDE.md CLAUDE.local.md; do
+    if line_starts "$d/$f" 'Kit: vypnuto'; then
+      echo 'kit: V této složce je kit vypnutý. Pravidla mezi značkami kit:start a kit:end ani skills kit:* zde sám nepoužívej, platí místní pravidla.'
+      exit 0
+    fi
+  done
+  up="${d%[/\\]*}"
+  [ "$up" = "$d" ] && break
+  d="$up"
+done
+
 settings="$dir/.claude/settings.json"
 rules="$dir/CLAUDE.md"
 
 missing=
-if ! has "$settings" 'Read(.env)' && ! has "$rules" 'Pojistky: odm'; then
+if ! has "$settings" 'Read(.env)' && ! line_starts "$rules" 'Pojistky: odm'; then
   missing=1
   echo 'kit: Tento projekt nemá pojistky v .claude/settings.json. Než v něm začneš cokoli tvořit nebo měnit, použij skill kit:pojistky-projektu. U pouhého dotazu to jen krátce zmiň.'
 fi
 
-if has "$rules" 'Velikost: velk' && [ -f "$dir/docs/STAV.md" ]; then
+if line_starts "$rules" 'Velikost: velk' && [ -f "$dir/docs/STAV.md" ]; then
   echo 'kit: Velký projekt. Než začneš pracovat, přečti docs/STAV.md a postupuj podle skillu kit:velky-projekt, část C.'
 fi
 
@@ -45,9 +69,9 @@ is_code() {
 
 [ -n "$missing" ] && exit 0
 is_code || exit 0
-has "$rules" 'Kontrola projektu: vypnuto' && exit 0
+line_starts "$rules" 'Kontrola projektu: vypnuto' && exit 0
 
-if ! has "$rules" 'Kontrola projektu:'; then
+if ! line_starts "$rules" 'Kontrola projektu:'; then
   echo 'kit: Projekt s kódem ještě neprošel prvním nastavením. Nejdřív dokonči, co uživatel chce, potom jednou nabídni skill kit:udrzba-projektu, část A.'
   exit 0
 fi

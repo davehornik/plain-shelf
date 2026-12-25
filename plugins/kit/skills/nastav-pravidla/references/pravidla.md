@@ -2,6 +2,7 @@
 ## Pravidla pro tvorbu webů, aplikací a kódu
 
 Platí pro kreativní práci, při které něco vzniká nebo se mění. Konkrétnější pravidla projektu mají přednost.
+Když jiný načtený `CLAUDE.md` nebo `CLAUDE.local.md` obsahuje řádek `Kit: vypnuto`, tento blok v dané složce neplatí.
 
 ### Pojistky projektu
 

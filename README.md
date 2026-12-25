@@ -19,4 +19,6 @@ Potom v nové session jednou spustit `/kit:nastav-pravidla`.
 
 Na začátku session malý skript zkontroluje, jestli projekt má pojistky a jestli u projektu s kódem není na řadě údržba. Jen upozorní, nic nemění. Pro projekt, kde pojistky nechcete, stačí do jeho `CLAUDE.md` napsat `Pojistky: odmítnuto`. Upozornění na údržbu vypne řádek `Kontrola projektu: vypnuto`.
 
+Celý kit vypne pro složku i vše pod ní řádek `Kit: vypnuto` v jejím `CLAUDE.md` nebo `CLAUDE.local.md`.
+
 Aktualizace: `/plugin marketplace update plain-shelf`. Po změně pravidel znovu spustit `/kit:nastav-pravidla`.
