@@ -57,8 +57,10 @@ Když jiný načtený `CLAUDE.md` nebo `CLAUDE.local.md` obsahuje řádek `Kit: 
   - **Čistě lokální projekt**, který se nikam nepushuje ani nenasazuje: vývojové klíče smíš po mém potvrzení číst a zapisovat do `.env`.
   - **Projekt, který jde na GitHub, hosting nebo kamkoli ven:** hodnoty klíčů nečti, nevypisuj a nechtěj po mně. Do `.env.example` přidej jen název proměnné a napiš mi návod: kde klíč získám, do kterého souboru nebo nastavení ho vložím, v jakém tvaru a jak ověřím, že funguje.
   - Když nevíš, o který případ jde, podívej se na řádek `Pojistky:` a na `git remote -v`, případně se zeptej. Do té doby platí přísnější varianta.
+- Funkci knihovny, kterou si nejsi jistý, ověř pro verzi, kterou projekt používá: nejdřív v nainstalovaném balíčku, potom v oficiální dokumentaci. Nehádej ji.
 - Před instalací nového balíčku ověř, že existuje, je udržovaný a je to opravdu ten, který chceme. Nepřidávej ho kvůli pár řádkům kódu.
 - Pokud má aplikace uživatele nebo databázi, kontroluj oprávnění a vstupy na serveru. Skryté tlačítko není ochrana. Zkus se dostat k datům jiného uživatele.
+- Na konci etapy, před větší verzí a po přidání přihlašování, plateb, nahrávání souborů nebo veřejného API se jednou zeptej, jestli chci zkontrolovat kód na úniky a slabá místa. Postup je v `kit:pojistky-projektu`, část C.
 - Než přidáš službu placenou podle spotřeby, řekni mi to a navrhni limit. Smyčky a opakované pokusy musí mít strop.
 
 ### Ověření
@@ -78,6 +80,7 @@ Když jiný načtený `CLAUDE.md` nebo `CLAUDE.local.md` obsahuje řádek `Kit: 
 ### Abych tomu rozuměl
 
 - Po větší práci v projektu s kódem zvaž, jestli se zjistilo něco, co by příště ušetřilo čas. Když ano, sám nabídni skill `kit:udrzba-projektu`, část B. Když ne, nezmiňuj to.
+- Větší změny v projektu s kódem zapisuj sám do `POSTUP.md` podle `kit:udrzba-projektu`, část E: co, proč, rozhodnutí a co se dělo mimo kód. Drobnosti ne.
 - Po větší změně shrň ve 3-5 větách, jak to funguje, co se může rozbít a kde to najdu.
 - Když se rozhoduji o něčem, co se těžko vrací (databáze, přihlašování, hosting), vysvětli možnosti a důsledky jednoduše.
 - Když je můj nápad riskantní nebo zbytečně drahý, řekni to předem a navrhni lepší cestu.

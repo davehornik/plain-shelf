@@ -17,11 +17,11 @@ Vyber část: A nový velký projekt, B projekt, který vyrostl, C běžná prá
 | `docs/PLAN.md` | Etapy a jejich úkoly, u každé "Hotovo, když" | Podrobně jen aktuální etapa |
 | `docs/STAV.md` | Co funguje, na čem se dělá, co je rozbité, další krok | 40 řádků |
 
-`STAV.md` přepisuj, nepřipisuj na konec. Historie je v Gitu. Klíče a hesla do těchto souborů nepatří.
+`STAV.md` přepisuj, nepřipisuj na konec. Historie patří do `POSTUP.md` podle `kit:udrzba-projektu`, část E. Klíče a hesla do těchto souborů nepatří.
 
 ## A. Nový velký projekt
 
-1. Zjisti, co uživatel chce a proč. Ptej se po jedné otázce a jen na to, co mění výsledek. Zbytek navrhni sám a označ jako odhad.
+1. Zjisti, co uživatel chce a proč. Fakta si najdi sám, ptej se jen na rozhodnutí, která mění výsledek. Polož najednou otázky, které na sobě nezávisejí, nejvýš 4, očísluj je a u každé napiš doporučenou odpověď, aby stačilo odpovědět "ano". Další kolo postav na odpovědích. Skonči, až nezůstane nic potichu domyšleného.
 2. Ukaž 2-3 možné cesty s výhodami a cenou, jednu doporuč. Po výběru napiš `ZADANI.md` a nech ho schválit.
 3. Rozděl práci na etapy. Každá musí skončit něčím, co jde spustit a vyzkoušet. První je nejmenší funkční verze od začátku do konce.
 4. Rozepiš úkoly první etapy: co se změní, kde a jak se to ověří. Další etapy nech v bodech, stejně se změní.
@@ -43,7 +43,7 @@ Nepřepisuj ho od začátku a neměň chování, dokud není co ho hlídá.
 1. Začni přečtením `STAV.md` a aktuální etapy. Ověř `git status` a že projekt jde spustit. Když stav neodpovídá skutečnosti, oprav ho.
 2. Pracuj po jednom úkolu: změna, ověření, commit.
 3. Testy piš napřed u logiky, dat, přihlašování, plateb a oprav chyb. U vzhledu stačí screenshot, u pokusů je nepiš.
-4. Na konci etapy spusť všechny testy a nech změny zkontrolovat jedním novým subagentem, který jen čte. Dej mu `ZADANI.md` a rozdíl v Gitu. Má hlásit jen chybějící požadavky a skutečné chyby, ne styl.
+4. Na konci etapy spusť všechny testy a nech změny zkontrolovat jedním novým subagentem, který jen čte. Dej mu `ZADANI.md` a rozdíl v Gitu. Má hlásit jen chybějící požadavky a skutečné chyby, ne styl. Potom nabídni bezpečnostní kontrolu podle `kit:pojistky-projektu`, část C.
 5. Před koncem session aktualizuj `STAV.md`, aby mohl pokračovat někdo, kdo tuhle konverzaci neviděl.
 
 Mezi úkoly schválené etapy se neptej, jestli pokračovat. Zastav se u mazání, zveřejnění, útraty, změny rozsahu a na konci etapy.

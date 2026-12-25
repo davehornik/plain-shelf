@@ -10,10 +10,10 @@ Potom v nové session jednou spustit `/kit:nastav-pravidla`.
 | Příkaz | K čemu je |
 | :- | :- |
 | `/kit:nastav-pravidla` | Vloží nebo aktualizuje společná pravidla |
-| `/kit:pojistky-projektu` | Nastaví oprávnění a zkontroluje projekt před zveřejněním |
+| `/kit:pojistky-projektu` | Nastaví oprávnění, zkontroluje projekt před zveřejněním a projde bezpečnost kódu |
 | `/kit:preklad-zadani` | Převede laické zadání na odborné |
-| `/kit:vzhled` | Vizuální směr, tvorba rozhraní, styl z předlohy a kontrola v prohlížeči |
-| `/kit:udrzba-projektu` | První nastavení projektu, doplňování `CLAUDE.md` a návrhy na úklid kódu |
+| `/kit:vzhled` | Vizuální směr, tvorba rozhraní, styl z předlohy, náhled s posuvníky a kontrola v prohlížeči |
+| `/kit:udrzba-projektu` | První nastavení projektu, doplňování `CLAUDE.md`, deník změn a návrhy na úklid kódu |
 | `/kit:velky-projekt` | Plán, stav a kontroly pro velký nebo rozrostlý projekt |
 | `/kit:najdi-chybu` | Hledání příčiny místo zkoušení naslepo |
 

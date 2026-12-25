@@ -5,7 +5,7 @@ description: Jednou nastaví projekt s kódem (příkazy v CLAUDE.md, užitečn�
 
 # Údržba projektu
 
-Část A jednou na začátku, B a D průběžně, C na vyžádání. Nejdřív dokonči, co uživatel chtěl. Údržbu nabídni až potom, krátce a najednou, a zapisuj po souhlasu.
+Část A jednou na začátku, B a D průběžně, C na vyžádání. Část E popisuje `POSTUP.md`, ten se zapisuje rovnou bez ptaní. Nejdřív dokonči, co uživatel chtěl. Údržbu nabídni až potom, krátce a najednou, a zapisuj po souhlasu.
 
 Pracuj jen se soubory projektu. Globální `~/.claude/CLAUDE.md` neměň. Klíče, hesla ani osobní údaje do těchto souborů nepatří.
 
@@ -29,6 +29,7 @@ Jen pro projekt, kde už je kód. U prázdného počkej, až vznikne první funk
    | Web nebo aplikace s rozhraním | Ovládání prohlížeče podle `kit:vzhled`, část E, pokud ještě není k dispozici |
    | Generované soubory | Zákaz jejich ručních úprav |
    | Postup, který se opakuje | Vlastní skill v projektu |
+   | Větší projekt v PHP, JavaScriptu nebo TypeScriptu | Napojení na jazykový server, aby šlo skákat na definice a hned vidět chyby |
    | Často používaná externí služba | Její příkazová řádka, teprve když nestačí, MCP server |
 
    Nedoporučuj, co už je nainstalované nebo co řeší `kit`. Nic neinstaluj bez souhlasu.
@@ -62,3 +63,25 @@ Cíl: kód, který se dobře čte a mění, se stejným chováním. Nejdřív je
 4. Navrhni nejvýš 5 úprav podle přínosu: co, kde, proč a jaké je riziko. Když je kód v pořádku, řekni to a nic nevymýšlej.
 5. Po souhlasu dělej úpravy po jedné: ověř chování před ní a po ní a každou ulož zvlášť. Kde chybí test, nejdřív ho přidej, nebo úpravu vynech. Nové funkce a opravy chyb do úklidu nemíchej, nalezené chyby jen nahlas.
 6. Zapiš do `CLAUDE.md` řádek `Revize: RRRR-MM-DD <commit>` s posledním commitem. Zapiš ho i po odmítnutí. Když o připomínky nestojí, zapiš `Revize: vypnuto`.
+
+## E. Deník změn
+
+`POSTUP.md` v kořeni projektu říká, co se kdy udělalo a proč. Git ukáže řádky, tohle ukáže důvod a věci mimo kód.
+
+**Zapiš** novou funkci, opravu s netriviální příčinou, změnu databáze, nastavení nebo balíčků, rozhodnutí mezi více cestami a všechno, co se dělo mimo repozitář: hosting, doména, administrace, ruční zásah do dat. **Nezapisuj** drobnosti, pokusy, které se zahodily bez poučení, a pouhé čtení.
+
+Nejnovější záznam je nahoře, na jednu věc a den stačí jeden. Řádky, které nejsou potřeba, vynech:
+
+```markdown
+## 2026-05-14 · Přihlašování přes e-mail
+- Proč: lidé zapomínali hesla.
+- Změny: `src/auth/`, nová tabulka `login_tokens`.
+- Rozhodnutí: odkaz do e-mailu místo SMS, SMS stojí peníze.
+- Mimo kód: na hostingu nastavené odesílání pošty.
+- Stav: hotovo, neověřené na ostrém serveru.
+```
+
+- Když se stav změní, uprav řádek Stav u posledního záznamu. Starší záznamy jinak neměň.
+- Žádná hesla, klíče ani osobní údaje. Když je repozitář veřejný, při prvním založení se zeptej, jestli má soubor být i v něm, nebo v `.gitignore`.
+- Na začátku práce čti jen poslední 3 záznamy, zbytek prohledávej podle potřeby. Nad 300 řádků přesuň starší do `docs/postup-RRRR.md`.
+- Když projekt už má podobný deník nebo changelog, piš do něj a druhý nezakládej.

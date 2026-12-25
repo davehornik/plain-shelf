@@ -1,11 +1,11 @@
 ---
 name: pojistky-projektu
-description: Nastaví a zkontroluje pojistky v projektu (.claude/settings.json, .env, .gitignore). Použij na začátku projektu bez pojistek, před prvním pushem, nasazením nebo zveřejněním a na pokyn "zkontroluj pojistky".
+description: Nastaví a zkontroluje pojistky v projektu (.claude/settings.json, .env, .gitignore). Použij na začátku projektu bez pojistek, před prvním pushem, nasazením nebo zveřejněním, k bezpečnostní kontrole kódu a na pokyn "zkontroluj pojistky" nebo "zkontroluj bezpečnost".
 ---
 
 # Pojistky projektu
 
-Podle situace použij část A (začátek projektu) nebo B (před zveřejněním). Obsah souborů `.env` nikdy nevypisuj.
+Podle situace použij část A (začátek projektu), B (před zveřejněním) nebo C (bezpečnostní kontrola za provozu). Obsah souborů `.env` nikdy nevypisuj.
 
 ## A. Začátek projektu
 
@@ -62,6 +62,21 @@ Zkontroluj a oznam výsledek každého bodu:
 Nálezy nejdřív ukaž, opravuj až po souhlasu.
 
 Dokud některý bod nesedí, nezveřejňuj. Napiš, co chybí a jak to opravit.
+
+## C. Bezpečnostní kontrola
+
+Nabídni ji jednou otázkou, nespouštěj ji sám: "Chceš teď projít kód na úniky a slabá místa?" Přidej, proč zrovna teď a jak velký kus se bude číst.
+
+**Kdy se zeptat:** na konci etapy, před větší verzí, a když přibylo přihlašování, role, platby, nahrávání souborů, veřejné API, práce s osobními údaji nebo příjem dat zvenku. U drobných změn se neptej.
+
+**Po souhlasu:**
+
+1. Vezmi změny od commitu na řádku `Bezpečnost:` v `CLAUDE.md`. Když chybí, celý projekt kromě cizích knihoven.
+2. Projdi body 2-5 z části B a k tomu: skládání SQL a příkazů z textu, výpis neošetřeného vstupu do stránky, cesty k souborům od uživatele, přesměrování a stahování z adres od uživatele, ochranu formulářů, cookies a odhlášení, výpis chyb s podrobnostmi a známé chyby v balíčcích (`npm audit`, `composer audit`).
+3. U většího rozsahu to nech projít jedním novým subagentem, který jen čte a nezná předchozí konverzaci.
+4. Každý nález ověř cestou od vstupu k následku. Rozliš **potvrzené** a **podezření**. Když nic nenajdeš, řekni, co jsi prošel a co ne. Netvrď, že je projekt bezpečný.
+5. Opravuj až po souhlasu, od nejhoršího. Uniklý klíč se nejdřív zneplatní.
+6. Zapiš do `CLAUDE.md` řádek `Bezpečnost: RRRR-MM-DD <commit>`. Podrobnosti neopravených děr nedávej do veřejného repozitáře.
 
 ## Meze
 
