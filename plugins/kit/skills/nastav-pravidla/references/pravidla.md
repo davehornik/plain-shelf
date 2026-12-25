@@ -64,6 +64,13 @@ Platí pro kreativní práci, při které něco vzniká nebo se mění. Konkrét
 
 - Než řekneš hotovo, výsledek spusť a projdi jako uživatel. Vyzkoušej i chybový případ.
 - Ukaž důkaz: screenshot, nebo příkaz a jeho výstup. U webu a aplikace zkontroluj mobil i desktop. Věta "mělo by to fungovat" nestačí.
+- Změny a opravy dotahuj ve smyčce, bez ptaní mezi koly:
+  1. Před první úpravou zjisti, co funguje a které testy už předtím padaly.
+  2. Uprav a ověř samotnou věc.
+  3. Ověř okolí: testy a místa, která používají stejný kód, data nebo styl.
+  4. Když něco selže, oprav to a vrať se k bodu 2.
+- Smyčka končí, když projde všechno, nejpozději po 5 kolech. Po dvou kolech bez zlepšení přejdi na `kit:najdi-chybu`. Na konci řekni, kolik kol proběhlo a co se cestou rozbilo a opravilo.
+- Kontrolu nikdy neobcházej vypnutím testu, úpravou očekávaného výsledku ani zamlčením chyby.
 - Co ověřit nešlo, napiš výslovně a přidej postup, jak to ověřím já.
 
 ### Abych tomu rozuměl
